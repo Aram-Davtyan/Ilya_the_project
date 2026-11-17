@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+*.log
+
+.env
+.env.*
+!.env.example
+
+.idea/
+*.swp
+*.swo
