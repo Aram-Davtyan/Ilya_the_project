@@ -1,0 +1,17 @@
+{
+  "name": "ilya-zolotarev-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Илья Золотарев — ремонт квартир в Краснодаре",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node --check assets/js/main.js && node --check assets/js/approach-board.js && node --check assets/js/location-map.js && node --check scripts/serve.mjs && node --check scripts/leads.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "nodemailer": "10.5.0"
+  }
+}
