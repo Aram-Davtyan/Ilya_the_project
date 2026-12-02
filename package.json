@@ -6,7 +6,7 @@
   "description": "Илья Золотарев — ремонт квартир в Краснодаре",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "check": "node --check assets/js/main.js && node --check assets/js/approach-board.js && node --check assets/js/location-map.js && node --check scripts/serve.mjs && node --check scripts/leads.mjs"
+    "check": "node --check assets/js/main.js && node --check assets/js/project-gallery.js && node --check assets/js/approach-board.js && node --check assets/js/location-map.js && node --check scripts/serve.mjs && node --check scripts/leads.mjs"
   },
   "engines": {
     "node": ">=20.12"

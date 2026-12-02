@@ -9,6 +9,7 @@
     <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./assets/css/style.css" />
     <script src="./assets/js/main.js" defer></script>
+    <script src="./assets/js/project-gallery.js" defer></script>
     <script src="./assets/js/approach-board.js" defer></script>
     <script src="./assets/js/location-map.js" defer></script>
   </head>
@@ -17,6 +18,7 @@
     <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" /></symbol>
       <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" /></symbol>
       <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></symbol>
       <symbol id="plan" viewBox="0 0 32 32"><path d="M4 4h24v24H4zM4 16h9m7 0h8M16 4v7m0 10v7M9 16v7m14-7V9" /></symbol>
       <symbol id="dialog" viewBox="0 0 32 32"><path d="M27 21a3 3 0 0 1-3 3H13l-7 5v-5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3Z M9 11h12M9 17h8" /></symbol>
@@ -143,34 +145,116 @@
       </section>
 
       <section id="projects" class="section container" aria-labelledby="projects-title">
-        <div class="section-heading heading-split"><div><p class="eyebrow">ПОРТФОЛИО</p><h2 id="projects-title">Пространства<br /><em>для настоящей жизни.</em></h2></div><p class="section-description">Демонстрационные примеры ремонта</p></div>
+        <div class="section-heading heading-split"><div><p class="eyebrow">ПОРТФОЛИО</p><h2 id="projects-title">Пространства<br /><em>для настоящей жизни.</em></h2></div><p class="section-description">Демонстрационные примеры ремонта <span class="project-gallery-hint">Нажмите на проект, чтобы открыть фото</span></p></div>
+        <span class="sr-only" id="project-open-label">Смотреть фото</span>
         <div class="project-grid">
-          <article>
-            <div class="project-compare">
-              <div class="project-before"><img src="./assets/images/portfolio-living-before.webp" alt="Гостиная до ремонта: черновые стены и бетонный пол" width="768" height="1024" loading="lazy" draggable="false" /><span class="project-state" aria-hidden="true">До</span></div>
-              <div class="project-after"><img src="./assets/images/portfolio-living-after.webp" alt="Гостиная после ремонта: светлые стены, диван и деревянный пол" width="768" height="1024" loading="lazy" draggable="false" /><span class="project-state" aria-hidden="true">После</span></div>
-              <span class="project-divider" aria-hidden="true"></span><span class="project-handle" aria-hidden="true"></span>
-              <input class="project-slider" type="range" min="0" max="100" value="50" aria-label="Гостиная, доля кадра до ремонта" hidden />
+          <article class="project-card" data-room="living">
+            <img src="./assets/images/portfolio-living-after.webp" alt="Светлая гостиная с диваном, большим окном и круглым столиком" width="768" height="1024" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-1">Ремонт квартиры №&nbsp;1</h3>
+              <p>Светлая отделка и пол под дуб</p>
             </div>
-            <h3 class="project-title">Гостиная</h3>
+            <a class="project-open" href="./assets/images/portfolio-living-after.webp" aria-labelledby="project-open-label project-title-1"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-living-sofa.webp" alt="Диван с оливковыми подушками и край дубового столика" width="768" height="1024" />
+              <img src="./assets/images/portfolio-living-window.webp" alt="Окно гостиной, льняные шторы и круглый дубовый столик" width="768" height="1024" />
+            </template>
           </article>
-          <article>
-            <div class="project-compare">
-              <div class="project-before"><img src="./assets/images/portfolio-kitchen-before.webp" alt="Кухня до ремонта: старые шкафы и потёртый линолеум" width="768" height="1024" loading="lazy" draggable="false" /><span class="project-state" aria-hidden="true">До</span></div>
-              <div class="project-after"><img src="./assets/images/portfolio-kitchen-after.webp" alt="Кухня после ремонта: оливковые шкафы и деревянный стол у окна" width="768" height="1024" loading="lazy" draggable="false" /><span class="project-state" aria-hidden="true">После</span></div>
-              <span class="project-divider" aria-hidden="true"></span><span class="project-handle" aria-hidden="true"></span>
-              <input class="project-slider" type="range" min="0" max="100" value="50" aria-label="Кухня, доля кадра до ремонта" hidden />
+          <article class="project-card" data-room="kitchen">
+            <img src="./assets/images/portfolio-kitchen-after.webp" alt="Кухня с оливковыми шкафами и небольшим столом у окна" width="768" height="1024" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-2">Ремонт квартиры №&nbsp;2</h3>
+              <p>Оливковые фасады и светлый фартук</p>
             </div>
-            <h3 class="project-title">Кухня</h3>
+            <a class="project-open" href="./assets/images/portfolio-kitchen-after.webp" aria-labelledby="project-open-label project-title-2"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-kitchen-countertop.webp" alt="Кухонная столешница, светлый фартук и оливковые фасады" width="768" height="1024" />
+              <img src="./assets/images/portfolio-kitchen-window-table.webp" alt="Небольшой деревянный стол у окна на кухне" width="768" height="1024" />
+            </template>
           </article>
-          <article>
-            <div class="project-compare">
-              <div class="project-before"><img src="./assets/images/portfolio-bedroom-before.webp" alt="Спальня до ремонта: пустая комната с потёртыми стенами" width="768" height="1024" loading="lazy" draggable="false" /><span class="project-state" aria-hidden="true">До</span></div>
-              <div class="project-after"><img src="./assets/images/portfolio-bedroom-after.webp" alt="Спальня после ремонта: кровать, деревянные тумбы и льняная штора" width="768" height="1024" loading="lazy" draggable="false" /><span class="project-state" aria-hidden="true">После</span></div>
-              <span class="project-divider" aria-hidden="true"></span><span class="project-handle" aria-hidden="true"></span>
-              <input class="project-slider" type="range" min="0" max="100" value="50" aria-label="Спальня, доля кадра до ремонта" hidden />
+          <article class="project-card" data-room="dining">
+            <img src="./assets/images/portfolio-dining.webp" alt="Обеденный стол у окна под подвесным светильником" width="960" height="640" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-3">Ремонт квартиры №&nbsp;3</h3>
+              <p>Обеденная зона у окна</p>
             </div>
-            <h3 class="project-title">Спальня</h3>
+            <a class="project-open" href="./assets/images/portfolio-dining.webp" aria-labelledby="project-open-label project-title-3"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-dining-table-detail.webp" alt="Дубовый стол, плетёные сиденья и керамическая ваза" width="960" height="640" />
+              <img src="./assets/images/portfolio-dining-window.webp" alt="Обеденная зона со стороны окна и бумажный светильник" width="960" height="640" />
+            </template>
+          </article>
+          <article class="project-card" data-room="workspace">
+            <img src="./assets/images/portfolio-workspace.webp" alt="Деревянный рабочий стол, зелёное кресло и полка с книгами" width="960" height="960" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-4">Ремонт квартиры №&nbsp;4</h3>
+              <p>Стол у окна и полка для хранения</p>
+            </div>
+            <a class="project-open" href="./assets/images/portfolio-workspace.webp" aria-labelledby="project-open-label project-title-4"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-workspace-desk-detail.webp" alt="Дубовая столешница с настольной лампой и светлая стена" width="960" height="960" />
+              <img src="./assets/images/portfolio-workspace-shelf.webp" alt="Настенная полка с книгами и рабочее кресло" width="960" height="960" />
+            </template>
+          </article>
+          <article class="project-card" data-room="bedroom">
+            <img src="./assets/images/portfolio-bedroom-after.webp" alt="Спальня с деревянными тумбами и льняными шторами" width="768" height="1024" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-5">Ремонт квартиры №&nbsp;5</h3>
+              <p>Тёплые стены и льняной текстиль</p>
+            </div>
+            <a class="project-open" href="./assets/images/portfolio-bedroom-after.webp" aria-labelledby="project-open-label project-title-5"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-bedroom-bedside.webp" alt="Деревянная прикроватная тумба и лампа рядом с кроватью" width="768" height="1024" />
+              <img src="./assets/images/portfolio-bedroom-window.webp" alt="Кровать с льняным текстилем и окно со светлыми шторами" width="768" height="1024" />
+            </template>
+          </article>
+          <article class="project-card" data-room="entry">
+            <img src="./assets/images/portfolio-entry.webp" alt="Прихожая с зелёным шкафом, деревянной скамьёй и зеркалом" width="960" height="960" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-6">Ремонт квартиры №&nbsp;6</h3>
+              <p>Встроенный шкаф и дубовая скамья</p>
+            </div>
+            <a class="project-open" href="./assets/images/portfolio-entry.webp" aria-labelledby="project-open-label project-title-6"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-entry-bench.webp" alt="Дубовая скамья, крючки и зеркало в прихожей" width="960" height="960" />
+              <img src="./assets/images/portfolio-entry-wardrobe.webp" alt="Зелёный встроенный шкаф и деревянная входная дверь" width="960" height="960" />
+            </template>
+          </article>
+          <article class="project-card" data-room="bathroom">
+            <img src="./assets/images/portfolio-bathroom.webp" alt="Ванная со светлой плиткой, круглым зеркалом и стеклянной перегородкой" width="768" height="1152" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-7">Ремонт квартиры №&nbsp;7</h3>
+              <p>Светлая плитка и подвесная тумба</p>
+            </div>
+            <a class="project-open" href="./assets/images/portfolio-bathroom.webp" aria-labelledby="project-open-label project-title-7"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-bathroom-vanity.webp" alt="Дубовая тумба, раковина и зеркало в ванной" width="768" height="1152" />
+              <img src="./assets/images/portfolio-bathroom-shower.webp" alt="Душевая со стеклянной перегородкой и светлой плиткой" width="768" height="1152" />
+            </template>
+          </article>
+          <article class="project-card" data-room="children">
+            <img src="./assets/images/portfolio-children.webp" alt="Детская с деревянной кроватью, книжной полкой и зелёной стеной" width="960" height="640" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-8">Ремонт квартиры №&nbsp;8</h3>
+              <p>Деревянная мебель и зелёный акцент</p>
+            </div>
+            <a class="project-open" href="./assets/images/portfolio-children.webp" aria-labelledby="project-open-label project-title-8"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-children-reading.webp" alt="Низкий книжный стеллаж, лампа и плетёные корзины" width="960" height="640" />
+              <img src="./assets/images/portfolio-children-bed.webp" alt="Деревянная кровать и зелёный текстиль в детской" width="960" height="640" />
+            </template>
+          </article>
+          <article class="project-card" data-room="loggia">
+            <img src="./assets/images/portfolio-loggia.webp" alt="Светлая лоджия с плетёным креслом и небольшим деревянным столиком" width="960" height="640" loading="lazy" />
+            <div class="project-caption">
+              <h3 id="project-title-9">Ремонт квартиры №&nbsp;9</h3>
+              <p>Плитка и уголок для отдыха</p>
+            </div>
+            <a class="project-open" href="./assets/images/portfolio-loggia.webp" aria-labelledby="project-open-label project-title-9"><svg class="icon" aria-hidden="true"><use href="#expand" /></svg></a>
+            <template class="project-photos">
+              <img src="./assets/images/portfolio-loggia-chair.webp" alt="Плетёное кресло, круглый столик и растения на лоджии" width="960" height="640" />
+              <img src="./assets/images/portfolio-loggia-glazing.webp" alt="Панорамное остекление лоджии и льняные римские шторы" width="960" height="640" />
+            </template>
           </article>
         </div>
       </section>
@@ -206,5 +290,20 @@
     </main>
 
     <footer class="site-footer container"><a href="#home" class="footer-name">Илья Золотарев<span>Ремонт с вниманием к вам</span></a><span class="footer-copyright">© <span id="year">2026</span> · Краснодар</span><a href="#home" class="back-top">Вернуться наверх <span aria-hidden="true">↑</span></a></footer>
+    <dialog class="project-gallery" id="project-gallery" aria-labelledby="project-gallery-title">
+      <h2 class="sr-only" id="project-gallery-title" aria-live="polite"></h2>
+      <div class="project-gallery-stage">
+        <img class="project-gallery-image" alt="" hidden />
+        <p class="project-gallery-status" role="status" hidden></p>
+        <nav class="project-gallery-navigation" aria-label="Переключение фотографий">
+          <button type="button" class="project-gallery-previous" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></button>
+          <button type="button" class="project-gallery-next" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></button>
+        </nav>
+      </div>
+      <div class="project-gallery-thumbnails" role="group" aria-label="Фотографии квартиры"></div>
+      <form method="dialog">
+        <button type="submit" class="project-gallery-close" aria-label="Закрыть фото" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+      </form>
+    </dialog>
   </body>
 </html>

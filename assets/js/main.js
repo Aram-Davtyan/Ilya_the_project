@@ -119,33 +119,19 @@ document.querySelectorAll('[data-property]').forEach((button) => {
 
 syncProperty(state.property, false);
 
-document.querySelectorAll('.project-compare').forEach((comparison) => {
-  const slider = comparison.querySelector('.project-slider');
-  let selectedValue = slider.value;
-
-  function showComparison() {
-    comparison.style.setProperty('--compare-position', `${slider.value}%`);
-    slider.setAttribute('aria-valuetext', `${slider.value}% кадра до ремонта`);
-  }
-
-  slider.hidden = false;
-  showComparison();
-  slider.addEventListener('input', () => {
-    selectedValue = slider.value;
-    showComparison();
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const projectObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.intersectionRatio < 0.2) return;
+      entry.target.classList.remove('project-card-pending');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('#projects .project-card').forEach((card) => {
+    card.classList.add('project-card-pending');
+    projectObserver.observe(card);
   });
-  comparison.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || event.buttons) return;
-    const bounds = comparison.getBoundingClientRect();
-    slider.value = Math.round((event.clientX - bounds.left) / bounds.width * 100);
-    showComparison();
-  });
-  comparison.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    slider.value = selectedValue;
-    showComparison();
-  });
-});
+}
 
 // Keep at most one process step open, including browsers without details grouping.
 const processSteps = document.querySelectorAll('.process-steps details');
